@@ -1,11 +1,11 @@
 # SE2
 Manager: Musda- msdaty
 
-Marketing: Liva-Livalgtm
+Marketing: Musda-msdaty
 
 Product: Jaylyne- Jaylyne6127
 
-Kwaliteit: Sacha- sacha581
+Kwaliteit: Liva-Livalgtm
 
 
 Informatief website waar restaurants staan die allergievrij zijn 
