@@ -1,11 +1,18 @@
-# SE2
-Manager: Musda- msdaty
+# [Productnaam]
 
-Marketing: Musda-msdaty
+## Klantwens
+[Wie is de klant en wat wil die kunnen doen?]
 
-Product: Jaylyne- Jaylyne6127
+## Hoofdissues
+- [D) Klantvraag en ontwerp](https://github.com/TEAM/REPO/issues/NUMMER-D)
+- [E) Bouw en eerste tests](https://github.com/msdaty/SE2/issues/13)
+- [I) Verbetering en hertests](https://github.com/msdaty/SE2/issues/14)
+- [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
 
-Kwaliteit: Liva-Livalgtm
+## Zo gebruik je het
+1. [Waar begin je?]
+2. [Wat doe je en wat zie je daarna?]
 
-
-Informatief website waar restaurants staan die allergievrij zijn 
+## Code en demo
+- [Broncode](https://github.com/TEAM/REPO)
+- [Open de demo](https://JULLIE-DEMO)
