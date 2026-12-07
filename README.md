@@ -1,7 +1,7 @@
 # .[FOODIE].
 
 ## Klantwens
-[Wie is de klant en wat wil die kunnen doen?]
+[Maak een contactpagina aan dit is belangrijk zodat de klanten die gebruik maken van de website een aanspreekpersoon hebben als er bepaalde problemen zijn.]
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/msdaty/SE2/issues/12)
@@ -14,5 +14,5 @@
 2. [Wat doe je en wat zie je daarna?]
 
 ## Code en demo
-- [Broncode](https://github.com/TEAM/REPO)
-- [Open de demo](https://JULLIE-DEMO)
+- [Broncode](https://github.com/msdaty/SE2)
+- [Open de demo](https://msdaty.github.io/SE2/)
