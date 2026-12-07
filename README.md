@@ -1,4 +1,4 @@
-# [Productnaam]
+#FOODIE#
 
 ## Klantwens
 [Wie is de klant en wat wil die kunnen doen?]
@@ -7,7 +7,7 @@
 - [D) Klantvraag en ontwerp](https://github.com/msdaty/SE2/issues/12)
 - [E) Bouw en eerste tests](https://github.com/msdaty/SE2/issues/13)
 - [I) Verbetering en hertests](https://github.com/msdaty/SE2/issues/14)
-- [M) Uitleg en samenwerking](https://github.com/TEAM/REPO/issues/NUMMER-M)
+- [M) Uitleg en samenwerking](https://github.com/msdaty/SE2/issues/15)
 
 ## Zo gebruik je het
 1. [Waar begin je?]
