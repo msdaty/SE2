@@ -294,6 +294,10 @@
                         <i class="fa-solid fa-shield-virus text-emerald-600"></i> Kruisbesmettings-protocol & Veiligheid
                     </h4>
                     <p id="modal-safety-info" class="text-xs text-emerald-800 leading-relaxed"></p>
+                    <p id="modal-cc-warning" class="hidden mt-3 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                        <i class="fa-solid fa-phone mr-1"></i>
+                        Informatie over kruisbesmetting ontbreekt. Neem contact op met het restaurant voordat je bestelt.
+                    </p>
                 </div>
 
                 <!-- Safe Allergies Badges -->
@@ -487,7 +491,7 @@
                 category: 'Burgers & Friet',
                 location: 'Hoogstraat 1A, Leiden',
                 certificate: 'ℹ️ Glutenvrije opties (bron: Find Me GF)',
-                image: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=800&q=80',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80',
                 allergies: ['glutenvrij'],
                 safetyInfo: 'Er zijn glutenvrije friet, burgers en broodjes. Vraag of er een aparte frituur wordt gebruikt, want daarover is geen bevestigde informatie.',
                 contact: 'Via het restaurant (Hoogstraat 1A, Leiden)',
@@ -656,7 +660,7 @@
                 category: 'Cafetaria - Snacks & Patat',
                 location: 'Voorhout',
                 certificate: 'ℹ️ Aandacht voor allergenen (bron: de cafetaria zelf)',
-                image: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=800&q=80',
+                image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
                 description: "Cafetaria in Voorhout voor een lekkere snack of een portie patat. Er wordt rekening gehouden met verschillende allergieën, met aandacht voor weekdieren, mosterd en sesamzaad, zodat je makkelijker een keuze maakt die bij jouw voedingswensen past.",
                 allergies: [],
                 safetyInfo: 'De cafetaria geeft aan dat er aandacht is voor allergieën, in het bijzonder voor weekdieren, mosterd en sesamzaad. Dit betekent niet dat alle gerechten vrij zijn van deze allergenen. Over kruisbesmetting (bijvoorbeeld via de frituur) is geen informatie beschikbaar: meld je allergie altijd bij het bestellen en vraag welke producten voor jou geschikt zijn.',
@@ -781,6 +785,22 @@
                 ]
             }
         ];
+
+        // Restaurants waarvan concrete informatie over kruisbesmetting bekend is.
+        // Voeg hier een id toe zodra die informatie bekend is: de waarschuwing
+        // verdwijnt dan en het restaurant schuift omhoog in de zoekresultaten.
+        const HAS_CROSS_CONTAMINATION_INFO = new Set([
+            'real-floors',
+            'real-gys',
+            'real-vierlinden',
+            'real-de-keet'
+        ]);
+
+        // Zelf aangemelde kraampjes vullen het verplichte veld "Kruisbesmettingsmaatregelen" in,
+        // dus die tellen als "heeft info".
+        function hasCrossContaminationInfo(tent) {
+            return tent.id.startsWith('custom-') || HAS_CROSS_CONTAMINATION_INFO.has(tent.id);
+        }
 
         // STATE MANAGEMENT
         let foodTents = [];
@@ -981,6 +1001,9 @@
                 return true;
             });
 
+            // Restaurants zonder kruisbesmettingsinfo onderaan (volgorde binnen elke groep blijft gelijk)
+            filtered.sort((a, b) => hasCrossContaminationInfo(b) - hasCrossContaminationInfo(a));
+
             document.getElementById('results-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'kraampje' : 'restaurants'}`;
 
             if (filtered.length === 0) {
@@ -1030,6 +1053,13 @@
                                     ${tent.certificate}
                                 </div>
 
+                                ${!hasCrossContaminationInfo(tent) ? `
+                                    <div class="flex items-start gap-2 bg-amber-50 border border-amber-200 text-amber-800 text-xs rounded-lg px-3 py-2 mb-3">
+                                        <i class="fa-solid fa-phone mt-0.5"></i>
+                                        <span><strong>Informatie over kruisbesmetting ontbreekt.</strong> Neem contact op met het restaurant.</span>
+                                    </div>
+                                ` : ''}
+
                                 <div class="flex flex-wrap gap-1.5 mb-4">
                                     ${allergyBadges}
                                 </div>
@@ -1056,6 +1086,7 @@
             document.getElementById('modal-safety-info').textContent = (tent.isExample ? 'VOORBEELD: dit is een fictief kraampje en geen echte zaak. ' : '') + tent.safetyInfo;
             document.getElementById('modal-certificate').textContent = tent.certificate;
             document.getElementById('modal-contact').textContent = tent.contact || 'Evenementenbalie';
+            document.getElementById('modal-cc-warning').classList.toggle('hidden', hasCrossContaminationInfo(tent));
 
             const allergiesContainer = document.getElementById('modal-allergies-list');
             allergiesContainer.innerHTML = tent.allergies.map(aId => {
