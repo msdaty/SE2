@@ -852,7 +852,7 @@
         // Zelf aangemelde kraampjes vullen het verplichte veld "Kruisbesmettingsmaatregelen" in,
         // dus die tellen als "heeft info".
         function hasCrossContaminationInfo(tent) {
-            return tent.id.startsWith('custom-') || HAS_CROSS_CONTAMINATION_INFO.has(tent.id);
+            return tent.ccInfo === true || tent.id.startsWith('custom-') || HAS_CROSS_CONTAMINATION_INFO.has(tent.id);
         }
 
         // STATE MANAGEMENT
@@ -886,8 +886,23 @@
             showView(location.hash === '#restaurants' ? 'restaurants' : 'home', false);
         }
 
+        // Web-app-URL van het Apps Script bij de spreadsheet (eindigt op /exec).
+        // Leeg of onbereikbaar: de site valt terug op DEFAULT_FOOD_TENTS hierboven.
+        const SHEET_URL = 'https://script.google.com/a/macros/fiorettileerling.nl/s/AKfycbyCRVWLJFw8tZr_XUE8axcqMWQYdxkvDpk-F6qbm-yDhhCNkO6n9Am0TA17I_EVUgBA/exec';
+
         // Initialize App State
-        function initApp() {
+        async function initApp() {
+            let baseTents = DEFAULT_FOOD_TENTS;
+            if (SHEET_URL) {
+                try {
+                    const res = await fetch(SHEET_URL);
+                    const data = await res.json();
+                    if (Array.isArray(data) && data.length) baseTents = data;
+                } catch (e) {
+                    console.warn('Spreadsheet laden mislukt, standaardlijst gebruikt.', e);
+                }
+            }
+
             // Load saved favorites
             try {
                 const savedFavs = localStorage.getItem('allergievrij_favorites');
@@ -900,12 +915,12 @@
             try {
                 const savedTents = localStorage.getItem('allergievrij_custom_tents');
                 if (savedTents) {
-                    foodTents = [...DEFAULT_FOOD_TENTS, ...JSON.parse(savedTents)];
+                    foodTents = [...baseTents, ...JSON.parse(savedTents)];
                 } else {
-                    foodTents = [...DEFAULT_FOOD_TENTS];
+                    foodTents = [...baseTents];
                 }
             } catch (e) {
-                foodTents = [...DEFAULT_FOOD_TENTS];
+                foodTents = [...baseTents];
             }
 
             renderFilterButtons();
