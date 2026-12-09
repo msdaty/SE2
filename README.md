@@ -1,7 +1,7 @@
 # .[FOODIE].
 
 ## Klantwens
-[Maak een contactpagina aan dit is belangrijk zodat de klanten die gebruik maken van de website een aanspreekpersoon hebben als er bepaalde problemen zijn.]
+[Maak een contactpagina aan dit is belangrijk zodat de klanten die gebruik maken van de website een aanspreekpersoon hebben als er bepaalde problemen zijn.: Per restaurant moet er een duidelijke beschrijving staan, zodat bezoekers meteen weten wat ze kunnen verwachten zonder zelf alles uit te hoeven zoeken.]
 
 ## Hoofdissues
 - [D) Klantvraag en ontwerp](https://github.com/msdaty/SE2/issues/12)
